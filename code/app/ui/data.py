@@ -202,7 +202,9 @@ class UiData:
                 """SELECT t.*, o.status AS order_status, o.store_name_snapshot,
                           o.address_snapshot, o.phone_snapshot
                    FROM delivery_tasks AS t JOIN orders AS o ON o.id = t.order_id
-                   WHERE t.courier_id = ? ORDER BY t.assigned_at DESC""",
+                   WHERE t.courier_id = ?
+                     AND o.status NOT IN ('cancelled', 'completed', 'delivered')
+                   ORDER BY t.assigned_at DESC""",
                 (self.account_id,),
             )]
 

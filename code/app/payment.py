@@ -105,6 +105,7 @@ def apply_payment_result(
     """模拟支付回调；重复结果只返回已经保存的处理结果。"""
     moment = _time(now)
     result = "succeeded" if succeeded else "failed"
+    failure_reason = None if succeeded else reason.strip() or "支付失败，请重试"
 
     def operation(connection):
         payment = connection.execute(
@@ -126,10 +127,10 @@ def apply_payment_result(
         connection.execute(
             """UPDATE payment_records SET result = ?, failure_reason = ?, result_at = ?
                WHERE request_id = ? AND result = 'pending'""",
-            (result, reason if not succeeded else None, moment.isoformat(), request_id),
+            (result, failure_reason, moment.isoformat(), request_id),
         )
         write_audit_log(connection, order["customer_id"], order["id"],
-                        "payment_result", result, reason or None, moment)
+                        "payment_result", result, failure_reason, moment)
         if succeeded and not expired and order["status"] == "pending_payment":
             connection.execute(
                 "UPDATE orders SET status = 'awaiting_merchant' WHERE id = ?", (order["id"],)

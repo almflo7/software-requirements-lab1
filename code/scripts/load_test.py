@@ -5,6 +5,7 @@ import json
 import platform
 import threading
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -30,6 +31,8 @@ def run_load(path: Path, seconds: int = 600, users: int = 30,
         "store_query": [], "menu_query": [], "order_query": [], "submit_order": []
     }
     failures: dict[str, int] = {name: 0 for name in samples}
+    unexpected_error_count: dict[str, int] = {name: 0 for name in samples}
+    unexpected_errors: list[dict[str, str]] = []
     lock = threading.Lock()
     deadline = time.perf_counter() + seconds
 
@@ -55,7 +58,14 @@ def run_load(path: Path, seconds: int = 600, users: int = 30,
             except CheckoutError as error:
                 # 预期的库存或状态拦截不算系统故障。
                 failed = "库存不足" not in str(error)
-            except Exception:
+            except Exception as error:  # pylint: disable=broad-exception-caught
+                # 压测继续采样，同时保存非预期异常的类型、消息与堆栈。
+                detail = {"operation": name, "type": type(error).__name__,
+                          "message": str(error), "traceback": traceback.format_exc()}
+                with lock:
+                    unexpected_error_count[name] += 1
+                    if len(unexpected_errors) < 20:
+                        unexpected_errors.append(detail)
                 failed = True
             elapsed = time.perf_counter() - started
             with lock:
@@ -74,6 +84,8 @@ def run_load(path: Path, seconds: int = 600, users: int = 30,
     return {"users": users, "seconds": seconds, "think_seconds": think_seconds,
             "python": platform.python_version(),
             "platform": platform.platform(), "database": str(path), "network": "local",
+            "unexpected_error_count": unexpected_error_count,
+            "unexpected_errors": unexpected_errors,
             "operations": summary}
 
 

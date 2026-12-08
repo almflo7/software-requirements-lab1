@@ -249,7 +249,6 @@ def cart_page(window, context=None) -> Page:
                              quantity, button("更新", change)))
     page.add(frame)
     addresses = window.data.addresses()
-    store = window.data.store_info(cart["store_id"])
     eligible = [item for item in addresses if item["pickup_point_id"]]
     origin = window.data.store_point(cart["store_id"])
     pickup_by_id = {point["id"]: point for point in list_points(window.path)}
