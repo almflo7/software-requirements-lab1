@@ -1,0 +1,96 @@
+[
+  {
+    "id": "S1",
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\seeded\\S1_mask_phone_length.py",
+    "arguments": [
+      "analyze\\seeded\\S1_mask_phone_length.py",
+      "--unwind",
+      "16",
+      "--quiet"
+    ],
+    "exit_code": -1,
+    "timed_out": true,
+    "stdout": "analyze\\seeded\\S1.esbmc.stdout.txt",
+    "stderr": "analyze\\seeded\\S1.esbmc.stderr.txt",
+    "experiment_version": "withdrawn: seven-digit formatting change did not establish a requirements violation"
+  },
+  {
+    "id": "S2",
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\seeded\\S2_delivery_fee_boundaries.py",
+    "arguments": [
+      "analyze\\seeded\\S2_delivery_fee_boundaries.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "exit_code": -1073740791,
+    "timed_out": false,
+    "stdout": "analyze\\seeded\\S2.esbmc.stdout.txt",
+    "stderr": "analyze\\seeded\\S2.esbmc.stderr.txt"
+  },
+  {
+    "id": "S3",
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\seeded\\project\\app\\after_sales.py",
+    "arguments": [
+      "analyze\\seeded\\project\\app\\after_sales.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "exit_code": -1,
+    "timed_out": true,
+    "stdout": "analyze\\seeded\\S3.esbmc.stdout.txt",
+    "stderr": "analyze\\seeded\\S3.esbmc.stderr.txt"
+  },
+  {
+    "id": "S1_boundary7",
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\seeded\\S1_boundary7.py",
+    "arguments": [
+      "analyze\\seeded\\S1_boundary7.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "stdout": "analyze\\seeded\\S1_boundary7.esbmc.stdout.txt",
+    "stderr": "analyze\\seeded\\S1_boundary7.esbmc.stderr.txt",
+    "experiment_version": "withdrawn: seven-digit formatting change did not establish a requirements violation"
+  },
+  {
+    "id": "S1_privacy_unwind8",
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\seeded\\S1_privacy.py",
+    "arguments": [
+      "analyze\\seeded\\S1_privacy.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "stdout": "analyze\\seeded\\S1_privacy_unwind8.esbmc.stdout.txt",
+    "stderr": "analyze\\seeded\\S1_privacy_unwind8.esbmc.stderr.txt",
+    "experiment_version": "preliminary unwind bound"
+  },
+  {
+    "id": "S1_privacy",
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\seeded\\S1_privacy.py",
+    "arguments": [
+      "analyze\\seeded\\S1_privacy.py",
+      "--unwind",
+      "16",
+      "--quiet"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "stdout": "analyze\\seeded\\S1_privacy.esbmc.stdout.txt",
+    "stderr": "analyze\\seeded\\S1_privacy.esbmc.stderr.txt",
+    "experiment_version": "current"
+  }
+]

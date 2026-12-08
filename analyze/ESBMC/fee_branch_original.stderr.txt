@@ -1,0 +1,26 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing ���̲���\analyze\ESBMC\fee_branch_original.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 2.162s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.010s (115 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 106 assignments)
+Generated 2 VCC(s), 2 remaining after simplification (9 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.000s
+BMC program time: 0.020s
+
+** Results:
+过程材料\analyze\ESBMC\fee_branch_original.py
+  PASSED       [global.assertion.1]  line 5  assertion fee == 300
+  PASSED       [global.assertion.2]  line 7  assertion fee == 500
+
+** 0 of 2 properties failed, 2 passed
+
+VERIFICATION SUCCESSFUL

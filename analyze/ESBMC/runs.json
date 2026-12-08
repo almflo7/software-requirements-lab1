@@ -1,0 +1,95 @@
+[
+  {
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\ESBMC\\delivery_fee_harness.py",
+    "arguments": [
+      "analyze\\ESBMC\\delivery_fee_harness.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "started_at": "2026-12-06T17:11:59.1920172+08:00",
+    "finished_at": "2026-12-06T17:12:10.4240682+08:00",
+    "exit_code": -1073740791,
+    "stdout": "analyze\\ESBMC\\delivery_fee_harness.stdout.txt",
+    "stderr": "analyze\\ESBMC\\delivery_fee_harness.stderr.txt"
+  },
+  {
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\ESBMC\\delivery_fee_boundaries.py",
+    "arguments": [
+      "analyze\\ESBMC\\delivery_fee_boundaries.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "started_at": "2026-12-06T17:12:10.4906461+08:00",
+    "finished_at": "2026-12-06T17:12:18.2719891+08:00",
+    "exit_code": -1073740791,
+    "stdout": "analyze\\ESBMC\\delivery_fee_boundaries.stdout.txt",
+    "stderr": "analyze\\ESBMC\\delivery_fee_boundaries.stderr.txt"
+  },
+  {
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\ESBMC\\mask_phone_boundaries.py",
+    "arguments": [
+      "analyze\\ESBMC\\mask_phone_boundaries.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "started_at": "2026-12-06T17:12:18.2768938+08:00",
+    "finished_at": "2026-12-06T17:12:26.0028646+08:00",
+    "exit_code": 0,
+    "stdout": "analyze\\ESBMC\\mask_phone_boundaries.stdout.txt",
+    "stderr": "analyze\\ESBMC\\mask_phone_boundaries.stderr.txt"
+  },
+  {
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\ESBMC\\mask_phone_symbolic.py",
+    "arguments": [
+      "analyze\\ESBMC\\mask_phone_symbolic.py",
+      "--unwind",
+      "8",
+      "--quiet"
+    ],
+    "started_at": "2026-12-06T17:12:26.0106928+08:00",
+    "finished_at": "2026-12-06T17:12:48.8841472+08:00",
+    "exit_code": 1,
+    "stdout": "analyze\\ESBMC\\mask_phone_symbolic.stdout.txt",
+    "stderr": "analyze\\ESBMC\\mask_phone_symbolic.stderr.txt"
+  },
+  {
+    "tool": "E:\\2026-1\\软件工程\\软件工程实验四\\tools\\esbmc-v8.8\\unpacked\\release\\bin\\esbmc.exe",
+    "input": "analyze\\ESBMC\\mask_phone_length.py",
+    "arguments": [
+      "analyze\\ESBMC\\mask_phone_length.py",
+      "--unwind",
+      "16",
+      "--quiet"
+    ],
+    "started_at": "2026-12-06T17:12:48.8923180+08:00",
+    "finished_at": "2026-12-06T17:13:03.6577894+08:00",
+    "exit_code": 0,
+    "stdout": "analyze\\ESBMC\\mask_phone_length.stdout.txt",
+    "stderr": "analyze\\ESBMC\\mask_phone_length.stderr.txt"
+  },
+  {
+    "tool": "ESBMC 8.8.0",
+    "input": "analyze/ESBMC/fee_branch_original.py",
+    "arguments": ["--unwind", "8", "--quiet"],
+    "exit_code": 0,
+    "stdout": "analyze/ESBMC/fee_branch_original.stdout.txt",
+    "stderr": "analyze/ESBMC/fee_branch_original.stderr.txt",
+    "scope": "从原项目源码提取 0 至 5 公里整数距离收费分段"
+  },
+  {
+    "tool": "ESBMC 8.8.0",
+    "input": "analyze/ESBMC/fee_branch_seeded.py",
+    "arguments": ["--unwind", "8", "--quiet"],
+    "exit_code": 1,
+    "stdout": "analyze/ESBMC/fee_branch_seeded.stdout.txt",
+    "stderr": "analyze/ESBMC/fee_branch_seeded.stderr.txt",
+    "scope": "从植入副本源码提取 0 至 5 公里整数距离收费分段"
+  }
+]

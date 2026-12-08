@@ -1,0 +1,2 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze\seeded\project\app\after_sales.py

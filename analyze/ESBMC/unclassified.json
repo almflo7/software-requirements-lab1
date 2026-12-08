@@ -1,0 +1,11 @@
+{
+  "S3": {
+    "ground_truth": "真实植入缺陷；原项目同输入返回 succeeded，植入副本抛出 NameError",
+    "esbmc_detection": "未检出",
+    "source_file": "analyze/seeded/project/app/after_sales.py",
+    "status": "time_limit",
+    "result": "直接验证完整模块达到 30 秒上限，未获得缺陷判定",
+    "classification": "源码缺陷已确认；ESBMC 运行因超时未产生缺陷判定，不计入真阳性或误报",
+    "raw_output": "analyze/seeded/S3.esbmc.stderr.txt"
+  }
+}

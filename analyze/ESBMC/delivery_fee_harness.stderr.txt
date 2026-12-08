@@ -1,0 +1,57 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze\ESBMC\delivery_fee_harness.py
+Converting
+WARNING: type_handler::get_operand_type: unable to determine operand type for AST node: {
+  "_type": "Constant",
+  "col_offset": 78,
+  "end_col_offset": 82,
+  "end_lineno": 7,
+  "kind": null,
+  "lineno": 7,
+  "n": null,
+  "s": null,
+  "value": null
+}
+WARNING: type_handler::get_operand_type: unable to determine operand type for AST node: {
+  "_type": "BinOp",
+  "col_offset": 72,
+  "end_col_offset": 82,
+  "end_lineno": 7,
+  "left": {
+    "_type": "Name",
+    "col_offset": 72,
+    "ctx": {
+      "_type": "Load"
+    },
+    "end_col_offset": 75,
+    "end_lineno": 7,
+    "id": "int",
+    "lineno": 7
+  },
+  "lineno": 7,
+  "op": {
+    "_type": "BitOr"
+  },
+  "right": {
+    "_type": "Constant",
+    "col_offset": 78,
+    "end_col_offset": 82,
+    "end_lineno": 7,
+    "kind": null,
+    "lineno": 7,
+    "n": null,
+    "s": null,
+    "value": null
+  }
+}
+Generating GOTO Program
+GOTO program creation time: 10.470s
+GOTO program processing time: 0.061s
+Starting Bounded Model Checking
+Symex completed in: 0.097s (748 assignments)
+Caching time: 0.000s (removed 103 assertions)
+Slicing time: 0.000s (removed 542 assignments)
+Generated 514 VCC(s), 57 remaining after simplification (103 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+ERROR: Unexpected type in typecast to fpbv

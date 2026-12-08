@@ -1,0 +1,3 @@
+payment_result: failed
+payment_record: ('failed', '')
+order_status: pending_payment

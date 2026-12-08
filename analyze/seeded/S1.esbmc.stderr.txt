@@ -1,0 +1,15 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze\seeded\S1_mask_phone_length.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.507s
+GOTO program processing time: 0.015s
+Starting Bounded Model Checking
+Symex completed in: 0.440s (4330 assignments)
+Caching time: 0.009s (removed 1 assertions)
+Slicing time: 0.045s (removed 1581 assignments)
+Generated 2308 VCC(s), 1346 remaining after simplification (2756 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.093s
+Solving with solver Z3 v4.13.3

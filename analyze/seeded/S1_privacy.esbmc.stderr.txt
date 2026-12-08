@@ -1,0 +1,46 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing ���̲���\analyze\seeded\S1_privacy.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.266s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.005s (171 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 169 assignments)
+Generated 63 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.002s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file 过程材料\analyze\seeded\S1_privacy.py line 10 column 0 thread 0
+----------------------------------------------------
+Violated property:
+  file 过程材料\analyze\seeded\S1_privacy.py line 10 column 0
+  assertion return_value$_strcmp$2 == 0
+  return_value$_strcmp$2 == 0
+
+
+** Results:
+C:/esbmc-vfs/libc/library/string.c, function strcmp
+  PASSED       [strcmp.assertion.1]                                  line 116  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strcmp.array-bounds-violated.1]                      line 116  dereference failure: array bounds violated
+  PASSED       [strcmp.assertion.2]                                  line 117  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strcmp.array-bounds-violated.2]                      line 117  dereference failure: array bounds violated
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_codepoint_len
+  PASSED       [__python_str_codepoint_len.assertion.1]              line 153  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_codepoint_len.array-bounds-violated.1]  line 153  dereference failure: array bounds violated
+  PASSED       [__python_str_codepoint_len.assertion.2]              line 155  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_codepoint_len.array-bounds-violated.2]  line 155  dereference failure: array bounds violated
+过程材料\analyze\seeded\S1_privacy.py
+  FAILED       [global.assertion.1]                                  line  10  assertion return_value$_strcmp$2 == 0
+
+** 1 of 9 properties failed, 8 passed
+
+VERIFICATION FAILED

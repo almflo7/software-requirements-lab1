@@ -1,0 +1,14 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing ���̲���\analyze\seeded\S2_delivery_fee_boundaries.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 3.074s
+GOTO program processing time: 0.014s
+Starting Bounded Model Checking
+Symex completed in: 0.132s (2354 assignments)
+Caching time: 0.000s (removed 388 assertions)
+Slicing time: 0.000s (removed 1662 assignments)
+Generated 1895 VCC(s), 204 remaining after simplification (304 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+ERROR: Unexpected type in typecast to fpbv

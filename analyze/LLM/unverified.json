@@ -1,0 +1,14 @@
+{
+  "1": {
+    "run": "植入副本源码分析",
+    "name": "结果处理函数没有操作者参数",
+    "reason": "CLI 已对注入结果执行管理员角色检查；模型未给出其他可利用入口",
+    "source": "analyze/seeded/llm_model_response.md"
+  },
+  "2": {
+    "run": "植入副本源码分析",
+    "name": "压测脚本直接使用 SQL",
+    "reason": "只能限定该脚本的性能证明范围，缺少产品性能反例",
+    "source": "analyze/seeded/llm_model_response.md"
+  }
+}

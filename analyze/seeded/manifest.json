@@ -1,0 +1,43 @@
+{
+  "base_commit": "fd8dee7e593e39143b552a1d60cd436b55ab1ada",
+  "source": "E:\\2026-1\\软件工程\\软件工程实验四\\software-requirements-lab1\\code",
+  "copy": "E:\\2026-1\\软件工程\\软件工程实验四\\过程材料\\analyze\\seeded\\project",
+  "changes": [
+    {
+      "id": "S1",
+      "file": "app/access.py",
+      "type": "unmasked phone disclosure",
+      "before": "return phone[:3] + \"****\" + phone[-4:]",
+      "after": "return phone",
+      "trigger": "mask_phone('13812345678')",
+      "expected": "138****5678",
+      "seeded_result": "13812345678",
+      "original_sha256": "1316d171f1d0d6b6e40c544776df29813d5e27706368382195ae4b23385e7ee8",
+      "seeded_sha256": "dcd9dff709b9b894ddf5f254b7fb560f5a8b7a34d546e93399fcc467b5b1111e"
+    },
+    {
+      "id": "S2",
+      "file": "app/map_points.py",
+      "type": "delivery fee boundary",
+      "before": "300 if distance <= 2 else 500 if distance <= 5 else None",
+      "after": "300 if distance < 2 else 500 if distance <= 5 else None",
+      "trigger": "delivery_fee({'x': 0, 'y': 0}, {'x': 2, 'y': 0})",
+      "expected": "fee 300",
+      "seeded_result": "fee 500",
+      "original_sha256": "f3a27dfe95a557b5ac4ef4b250f4645b8a85a0b1755f37de6b20d1bfbac208ea",
+      "seeded_sha256": "a7d71c48a351f03fc63e268a1d54d052c2bb0d5c97d1ff46e1ed9bcbb9ee9f35"
+    },
+    {
+      "id": "S3",
+      "file": "app/after_sales.py",
+      "type": "undefined variable",
+      "before": "target = \"succeeded\" if succeeded else \"failed\"",
+      "after": "target = \"succeeded\" if success else \"failed\"",
+      "trigger": "apply_refund_result(path, order_id, True)",
+      "expected": "refund result processed",
+      "seeded_result": "NameError for success",
+      "original_sha256": "7d2745c5fd10ef6c4b18997c6d078edc12cd9d0a3d7f5c6569e60f600795767a",
+      "seeded_sha256": "54ecbfc1023f3fa4fa7dec06261bdeb6821b34dcfe049052d03d08977f3af0ff"
+    }
+  ]
+}

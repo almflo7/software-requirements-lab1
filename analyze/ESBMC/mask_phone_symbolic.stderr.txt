@@ -1,0 +1,116 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze\ESBMC\mask_phone_symbolic.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 4.404s
+GOTO program processing time: 0.009s
+Starting Bounded Model Checking
+Symex completed in: 0.279s (2035 assignments)
+Caching time: 0.008s (removed 0 assertions)
+Slicing time: 0.041s (removed 818 assignments)
+Generated 1080 VCC(s), 552 remaining after simplification (1225 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.056s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 14.459s
+Building error trace
+
+[Counterexample]
+
+
+State 20 file D:/a/esbmc/esbmc/src/c2goto/library/python/string.c line 153 column 3 function __python_str_codepoint_len thread 0
+----------------------------------------------------
+Violated property:
+  file D:/a/esbmc/esbmc/src/c2goto/library/python/string.c line 153 column 3 function __python_str_codepoint_len
+  unwinding assertion loop 1
+
+
+** Results:
+  PASSED       [global.array-bounds-violated.1]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_symbolic.py:16$array_slice$4' lower bound
+  PASSED       [global.array-bounds-violated.2]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_symbolic.py:16$array_slice$4' upper bound
+  PASSED       [global.array-bounds-violated.3]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_symbolic.py:17$array_slice$6' lower bound
+  PASSED       [global.array-bounds-violated.4]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_symbolic.py:17$array_slice$6' upper bound
+  PASSED       [global.array-bounds-violated.5]                         line    0  array bounds violated: array `phone' lower bound
+  PASSED       [global.array-bounds-violated.6]                         line    0  array bounds violated: array `phone' upper bound [(signed long long int)analyze\ESBMC\mask_phone_symbolic.py:16$i$5 < 17]
+  PASSED       [global.array-bounds-violated.7]                         line    0  array bounds violated: array `phone' upper bound [(signed long long int)(12 + analyze\ESBMC\mask_phone_symbolic.py:17$i$7) < 17]
+C:/esbmc-vfs/libc/library/string.c, function strcmp
+  PASSED       [strcmp.object-out-of-bounds.1]                          line  116  dereference failure: Access to object out of bounds
+  PASSED       [strcmp.assertion.1]                                     line  116  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [strcmp.null-pointer-dereference.1]                      line  116  dereference failure: NULL pointer
+  PASSED       [strcmp.array-bounds-violated.1]                         line  116  dereference failure: array bounds violated
+  NOT CHECKED  [strcmp.invalidated-dynamic-object.1]                    line  116  dereference failure: invalidated dynamic object
+  PASSED       [strcmp.assertion.2]                                     line  117  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strcmp.array-bounds-violated.2]                         line  117  dereference failure: array bounds violated
+C:/esbmc-vfs/libc/library/string.c, function strlen
+  PASSED       [strlen.assertion.1]                                     line   93  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [strlen.array-bounds-violated.1]                         line   93  dereference failure: array bounds violated
+  NOT CHECKED  [strlen.invalidated-dynamic-object.1]                    line   93  dereference failure: invalidated dynamic object
+  NOT CHECKED  [strlen.assertion.2]                                     line   93  unwinding assertion loop 7
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_codepoint_len
+  PASSED       [__python_str_codepoint_len.assertion.1]                 line  153  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_codepoint_len.array-bounds-violated.1]     line  153  dereference failure: array bounds violated
+  FAILED       [__python_str_codepoint_len.assertion.2]                 line  153  unwinding assertion loop 1
+  PASSED       [__python_str_codepoint_len.assertion.3]                 line  155  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_codepoint_len.array-bounds-violated.2]     line  155  dereference failure: array bounds violated
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_concat
+  NOT CHECKED  [__python_str_concat.object-out-of-bounds.1]             line 1651  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.1]                        line 1651  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_concat.array-bounds-violated.1]            line 1651  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.1]       line 1651  dereference failure: invalidated dynamic object
+  NOT CHECKED  [__python_str_concat.assertion.2]                        line 1651  unwinding assertion loop 2
+  NOT CHECKED  [__python_str_concat.object-out-of-bounds.2]             line 1653  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.3]                        line 1653  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_concat.array-bounds-violated.2]            line 1653  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.2]       line 1653  dereference failure: invalidated dynamic object
+  NOT CHECKED  [__python_str_concat.object-out-of-bounds.3]             line 1658  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.4]                        line 1658  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_concat.array-bounds-violated.3]            line 1658  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.3]       line 1658  dereference failure: invalidated dynamic object
+  NOT CHECKED  [__python_str_concat.assertion.5]                        line 1660  String concatenation overflow - first string too long
+  NOT CHECKED  [__python_str_concat.object-out-of-bounds.4]             line 1667  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.6]                        line 1667  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.4]            line 1667  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.4]       line 1667  dereference failure: invalidated dynamic object
+  NOT CHECKED  [__python_str_concat.assertion.7]                        line 1667  unwinding assertion loop 3
+  NOT CHECKED  [__python_str_concat.object-out-of-bounds.5]             line 1669  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.8]                        line 1669  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.5]            line 1669  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.5]       line 1669  dereference failure: invalidated dynamic object
+  NOT CHECKED  [__python_str_concat.assertion.9]                        line 1676  String concatenation overflow - result exceeds 511 characters
+  NOT CHECKED  [__python_str_concat.object-out-of-bounds.6]             line 1676  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.10]                       line 1676  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_concat.array-bounds-violated.6]            line 1676  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.6]       line 1676  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.assertion.11]                       line 1680  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_concat.array-bounds-violated.7]            line 1680  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_concat.invalidated-dynamic-object.7]       line 1680  dereference failure: invalidated dynamic object
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_slice
+  PASSED       [__python_str_slice.division-by-zero.1]                  line 1825  division by zero
+  PASSED       [__python_str_slice.object-out-of-bounds.1]              line 1832  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_slice.assertion.1]                         line 1832  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_slice.invalidated-dynamic-object.1]        line 1832  dereference failure: invalidated dynamic object
+  NOT CHECKED  [__python_str_slice.assertion.2]                         line 1840  unwinding assertion loop 4
+  PASSED       [__python_str_slice.assertion.3]                         line 1842  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_slice.array-bounds-violated.1]             line 1842  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_slice.invalidated-dynamic-object.2]        line 1842  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_slice.assertion.4]                         line 1847  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [__python_str_slice.array-bounds-violated.2]             line 1847  dereference failure: array bounds violated
+  NOT CHECKED  [__python_str_slice.invalidated-dynamic-object.3]        line 1847  dereference failure: invalidated dynamic object
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_strnlen_bounded
+  NOT CHECKED  [__python_strnlen_bounded.assertion.1]                   line   33  unwinding assertion loop 5
+  PASSED       [__python_strnlen_bounded.assertion.2]                   line   35  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_strnlen_bounded.array-bounds-violated.1]       line   35  dereference failure: array bounds violated
+  NOT CHECKED  [__python_strnlen_bounded.invalidated-dynamic-object.1]  line   35  dereference failure: invalidated dynamic object
+analyze\ESBMC\mask_phone_symbolic.py
+  NOT CHECKED  [global.array-bounds-violated.8]                         line   10  array bounds violated: array `analyze\ESBMC\mask_phone_symbolic.py:10$input_str$2' lower bound
+  NOT CHECKED  [global.array-bounds-violated.9]                         line   10  array bounds violated: array `analyze\ESBMC\mask_phone_symbolic.py:10$input_str$2' upper bound
+  NOT CHECKED  [global.assertion.1]                                     line   13  assertion return_value$_strcmp$1 == 0
+  FAILED       [global.assertion.2]                                     line   15  assertion (signed long long int)return_value$_strlen$2 == 11
+  NOT CHECKED  [global.assertion.3]                                     line   16  assertion return_value$_strcmp$4 == 0
+  NOT CHECKED  [global.assertion.4]                                     line   17  assertion return_value$_strcmp$6 == 0
+
+** 2 of 75 properties failed, 34 passed, 39 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED

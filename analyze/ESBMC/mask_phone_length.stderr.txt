@@ -1,0 +1,124 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze\ESBMC\mask_phone_length.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 5.885s
+GOTO program processing time: 0.076s
+Starting Bounded Model Checking
+Symex completed in: 2.327s (4330 assignments)
+Caching time: 0.038s (removed 1 assertions)
+Slicing time: 0.177s (removed 1581 assignments)
+Generated 2308 VCC(s), 1346 remaining after simplification (2756 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.288s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 3.444s
+BMC program time: 6.323s
+
+** Results:
+  PASSED       [global.array-bounds-violated.1]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:12$array_slice$3' lower bound
+  PASSED       [global.array-bounds-violated.2]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:12$array_slice$3' upper bound
+  PASSED       [global.array-bounds-violated.3]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:18$array_slice$5' lower bound
+  PASSED       [global.array-bounds-violated.4]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:18$array_slice$5' upper bound
+  PASSED       [global.array-bounds-violated.5]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:19$array_slice$7' lower bound
+  PASSED       [global.array-bounds-violated.6]                         line    0  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:19$array_slice$7' upper bound
+  PASSED       [global.array-bounds-violated.7]                         line    0  array bounds violated: array `phone' lower bound
+  PASSED       [global.array-bounds-violated.8]                         line    0  array bounds violated: array `phone' upper bound [(signed long long int)analyze\ESBMC\mask_phone_length.py:18$i$6 < (signed long long int)tmp$2]
+  PASSED       [global.array-bounds-violated.9]                         line    0  array bounds violated: array `phone' upper bound [(signed long long int)(((unsigned long long int)((((signed long long int)((unsigned long long int)(((signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))) < 0 ? 0 : (signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))))) - 4 < 0 ? 0 : ((signed long long int)((unsigned long long int)(((signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))) < 0 ? 0 : (signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))))) - 4) > ((signed long long int)((unsigned long long int)(((signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))) < 0 ? 0 : (signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))))) ? (signed long long int)((unsigned long long int)(((signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))) < 0 ? 0 : (signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length)))) : ((signed long long int)((unsigned long long int)(((signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))) < 0 ? 0 : (signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))))) - 4 < 0 ? 0 : ((signed long long int)((unsigned long long int)(((signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))) < 0 ? 0 : (signed long long int)((unsigned long long int)(((length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length) > 11 ? 11 : (length < 0 ? 11 + length : length) < 0 ? 0 : length < 0 ? 11 + length : length))))) - 4)) + analyze\ESBMC\mask_phone_length.py:19$i$8) < (signed long long int)tmp$2]
+  PASSED       [global.array-bounds-violated.10]                        line    0  array bounds violated: array upper bound
+  PASSED       [global.assertion.1]                                     line    0  unwinding assertion loop 10
+  PASSED       [global.assertion.2]                                     line    0  unwinding assertion loop 8
+  PASSED       [global.assertion.3]                                     line    0  unwinding assertion loop 9
+C:/esbmc-vfs/libc/library/string.c, function strcmp
+  PASSED       [strcmp.assertion.1]                                     line  114  unwinding assertion loop 6
+  PASSED       [strcmp.object-out-of-bounds.1]                          line  116  dereference failure: Access to object out of bounds
+  PASSED       [strcmp.assertion.2]                                     line  116  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strcmp.null-pointer-dereference.1]                      line  116  dereference failure: NULL pointer
+  PASSED       [strcmp.array-bounds-violated.1]                         line  116  dereference failure: array bounds violated
+  PASSED       [strcmp.invalidated-dynamic-object.1]                    line  116  dereference failure: invalidated dynamic object
+  PASSED       [strcmp.assertion.3]                                     line  117  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strcmp.array-bounds-violated.2]                         line  117  dereference failure: array bounds violated
+C:/esbmc-vfs/libc/library/string.c, function strlen
+  PASSED       [strlen.assertion.1]                                     line   93  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strlen.array-bounds-violated.1]                         line   93  dereference failure: array bounds violated
+  PASSED       [strlen.invalidated-dynamic-object.1]                    line   93  dereference failure: invalidated dynamic object
+  PASSED       [strlen.assertion.2]                                     line   93  unwinding assertion loop 7
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_codepoint_len
+  PASSED       [__python_str_codepoint_len.assertion.1]                 line  153  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_codepoint_len.array-bounds-violated.1]     line  153  dereference failure: array bounds violated
+  PASSED       [__python_str_codepoint_len.assertion.2]                 line  153  unwinding assertion loop 1
+  PASSED       [__python_str_codepoint_len.assertion.3]                 line  155  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_codepoint_len.array-bounds-violated.2]     line  155  dereference failure: array bounds violated
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_concat
+  PASSED       [__python_str_concat.object-out-of-bounds.1]             line 1651  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.1]                        line 1651  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.1]            line 1651  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.1]       line 1651  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.assertion.2]                        line 1651  unwinding assertion loop 2
+  PASSED       [__python_str_concat.object-out-of-bounds.2]             line 1653  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.3]                        line 1653  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.2]            line 1653  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.2]       line 1653  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.object-out-of-bounds.3]             line 1658  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.4]                        line 1658  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.3]            line 1658  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.3]       line 1658  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.assertion.5]                        line 1660  String concatenation overflow - first string too long
+  PASSED       [__python_str_concat.object-out-of-bounds.4]             line 1667  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.6]                        line 1667  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.4]            line 1667  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.4]       line 1667  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.assertion.7]                        line 1667  unwinding assertion loop 3
+  PASSED       [__python_str_concat.object-out-of-bounds.5]             line 1669  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.8]                        line 1669  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.5]            line 1669  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.5]       line 1669  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.assertion.9]                        line 1676  String concatenation overflow - result exceeds 511 characters
+  PASSED       [__python_str_concat.object-out-of-bounds.6]             line 1676  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_concat.assertion.10]                       line 1676  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.6]            line 1676  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.6]       line 1676  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_concat.assertion.11]                       line 1680  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_concat.array-bounds-violated.7]            line 1680  dereference failure: array bounds violated
+  PASSED       [__python_str_concat.invalidated-dynamic-object.7]       line 1680  dereference failure: invalidated dynamic object
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_str_slice
+  PASSED       [__python_str_slice.division-by-zero.1]                  line 1825  division by zero
+  PASSED       [__python_str_slice.object-out-of-bounds.1]              line 1832  dereference failure: Access to object out of bounds
+  PASSED       [__python_str_slice.assertion.1]                         line 1832  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_slice.invalidated-dynamic-object.1]        line 1832  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_slice.assertion.2]                         line 1840  unwinding assertion loop 4
+  PASSED       [__python_str_slice.assertion.3]                         line 1842  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_slice.array-bounds-violated.1]             line 1842  dereference failure: array bounds violated
+  PASSED       [__python_str_slice.invalidated-dynamic-object.2]        line 1842  dereference failure: invalidated dynamic object
+  PASSED       [__python_str_slice.assertion.4]                         line 1847  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_str_slice.array-bounds-violated.2]             line 1847  dereference failure: array bounds violated
+  PASSED       [__python_str_slice.invalidated-dynamic-object.3]        line 1847  dereference failure: invalidated dynamic object
+D:/a/esbmc/esbmc/src/c2goto/library/python/string.c, function __python_strnlen_bounded
+  PASSED       [__python_strnlen_bounded.assertion.1]                   line   33  unwinding assertion loop 5
+  PASSED       [__python_strnlen_bounded.assertion.2]                   line   35  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__python_strnlen_bounded.array-bounds-violated.1]       line   35  dereference failure: array bounds violated
+  PASSED       [__python_strnlen_bounded.invalidated-dynamic-object.1]  line   35  dereference failure: invalidated dynamic object
+analyze\ESBMC\mask_phone_length.py
+  PASSED       [global.assertion.4]                                     line   12  VLA array dimension must not be negative
+  PASSED       [global.assertion.5]                                     line   12  VLA array size in bytes overflows address space size
+  PASSED       [global.assertion.6]                                     line   12  VLA array dimension must not be negative
+  PASSED       [global.assertion.7]                                     line   12  VLA array size in bytes overflows address space size
+  PASSED       [global.array-bounds-violated.11]                        line   12  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:12$array_slice$3' lower bound
+  PASSED       [global.array-bounds-violated.12]                        line   12  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:12$array_slice$3' upper bound
+  PASSED       [global.assertion.8]                                     line   15  assertion return_value$_strcmp$3 == 0
+  PASSED       [global.assertion.9]                                     line   17  assertion (signed long long int)return_value$_strlen$4 == 11
+  PASSED       [global.assertion.10]                                    line   18  assertion return_value$_strcmp$7 == 0
+  PASSED       [global.assertion.11]                                    line   18  VLA array dimension must not be negative
+  PASSED       [global.assertion.12]                                    line   18  VLA array size in bytes overflows address space size
+  PASSED       [global.array-bounds-violated.13]                        line   18  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:18$array_slice$5' lower bound
+  PASSED       [global.array-bounds-violated.14]                        line   18  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:18$array_slice$5' upper bound
+  PASSED       [global.assertion.13]                                    line   19  assertion return_value$_strcmp$10 == 0
+  PASSED       [global.assertion.14]                                    line   19  VLA array dimension must not be negative
+  PASSED       [global.assertion.15]                                    line   19  VLA array size in bytes overflows address space size
+  PASSED       [global.array-bounds-violated.15]                        line   19  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:19$array_slice$7' lower bound
+  PASSED       [global.array-bounds-violated.16]                        line   19  array bounds violated: array `analyze\ESBMC\mask_phone_length.py:19$array_slice$7' upper bound
+
+** 0 of 94 properties failed, 94 passed
+
+VERIFICATION SUCCESSFUL

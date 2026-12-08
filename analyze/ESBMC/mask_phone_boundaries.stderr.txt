@@ -1,0 +1,22 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze\ESBMC\mask_phone_boundaries.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 3.257s
+GOTO program processing time: 0.015s
+Starting Bounded Model Checking
+Symex completed in: 0.007s (104 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 104 assignments)
+Generated 3 VCC(s), 0 remaining after simplification (0 assignments)
+BMC program time: 0.023s
+
+** Results:
+analyze\ESBMC\mask_phone_boundaries.py
+  PASSED       [global.assertion.1]  line 11  assertion proven by constant evaluation
+  PASSED       [global.assertion.2]  line 12  assertion proven by constant evaluation
+  PASSED       [global.assertion.3]  line 13  assertion proven by constant evaluation
+
+** 0 of 3 properties failed, 3 passed
+
+VERIFICATION SUCCESSFUL
