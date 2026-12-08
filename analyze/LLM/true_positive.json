@@ -1,0 +1,110 @@
+{
+  "1": {
+    "name": "支付失败可不记录原因",
+    "classification": "true_positive",
+    "source": "GPT-6 sol 原项目源码分析",
+    "file": "code/app/payment.py",
+    "function": "apply_payment_result",
+    "line": 101,
+    "related_lines": "107, 125-129, 153-154；code/app/cli.py:427-431",
+    "requirement": "REQ-006：支付失败时明确提示原因，付款期限内允许重试",
+    "precondition": "订单处于 pending_payment，已有 pending 支付请求，仍在付款期限内",
+    "trigger": "apply_payment_result(path, request_id, False)，省略 reason",
+    "code_path": [
+      "reason 默认值为空字符串",
+      "失败结果设为 failed",
+      "UPDATE payment_records 将空字符串写入 failure_reason",
+      "函数返回 failed，订单保持 pending_payment"
+    ],
+    "observed": {
+      "payment_result": "failed",
+      "payment_record_result": "failed",
+      "failure_reason": "",
+      "order_status": "pending_payment"
+    },
+    "impact": "支付失败记录缺少可供明确提示的原因",
+    "reproduction": "在临时数据库中 seed_demo、确认结算、建单、start_payment 后注入无原因失败；查询 payment_records 与 orders",
+    "evidence_files": [
+      "verify_payment_reason.py",
+      "verify_payment_reason.stdout.txt",
+      "model_response.md"
+    ],
+    "run": "原项目源码分析"
+  },
+  "2": {
+    "name": "取消后配送任务查询仍返回完整电话和地址",
+    "classification": "true_positive",
+    "source": "GPT-6 sol 疑点后续核查",
+    "file": "code/app/ui/data.py",
+    "line": 197,
+    "related_lines": [
+      "code/app/after_sales.py:163-171",
+      "code/app/ui/data.py:202-205",
+      "code/app/ui/courier.py:30-31",
+      "code/app/access.py:44-48"
+    ],
+    "requirement": "REQ-016：订单取消后配送人员只见必要的脱敏信息；REQ-009：取消获批后停止配送",
+    "precondition": "已分配配送员的订单处于 awaiting_pickup，任务为 accepted；顾客申请取消且商家批准",
+    "code_path": [
+      "decide_cancellation 将订单状态改为 cancelled，未更新配送任务",
+      "UiData.tasks 只按 courier_id 查询任务并直接返回 o.phone_snapshot、o.address_snapshot",
+      "查询结果包含已取消订单及完整收货信息"
+    ],
+    "scope": "确认的是 UiData.tasks 的返回结果；任务页面会过滤已取消订单，配送操作也检查订单状态",
+    "evidence_files": [
+      "model_response.md",
+      "followup_response.md"
+    ],
+    "run": "原项目源码分析"
+  },
+  "3": {
+    "id": "S3",
+    "name": "手动退款结果入口抛出 NameError",
+    "classification": "true_positive",
+    "file": "analyze/seeded/project/app/after_sales.py",
+    "line": 28,
+    "requirement": "REQ-010",
+    "trigger": "apply_refund_result(path, order_id, True/False)",
+    "observed": "植入副本抛出 NameError；原项目同输入返回 succeeded",
+    "evidence_files": [
+      "analyze/seeded/llm_model_response.md",
+      "analyze/seeded/original.stdout.txt",
+      "analyze/seeded/seeded.stdout.txt"
+    ],
+    "scope": "手动结果处理入口；不包括定时自动结算",
+    "run": "植入副本源码分析"
+  },
+  "4": {
+    "id": "S2",
+    "name": "2 公里配送费多收 200 分",
+    "classification": "true_positive",
+    "file": "analyze/seeded/project/app/map_points.py",
+    "line": 43,
+    "requirement": "REQ-023",
+    "trigger": "delivery_fee({\"x\":0,\"y\":0},{\"x\":2,\"y\":0})",
+    "observed": "原项目 300 分；植入副本 500 分",
+    "evidence_files": [
+      "analyze/seeded/llm_model_response.md",
+      "analyze/seeded/original.stdout.txt",
+      "analyze/seeded/seeded.stdout.txt"
+    ],
+    "run": "植入副本源码分析"
+  },
+  "5": {
+    "id": "S1",
+    "name": "结束订单查询返回完整电话",
+    "classification": "true_positive",
+    "file": "analyze/seeded/project/app/access.py",
+    "line": 16,
+    "requirement": "REQ-016",
+    "trigger": "结束订单的商家或当前配送员调用 view_order，号码长度至少 7",
+    "observed": "mask_phone(\"13812345678\") 在植入副本返回完整号码，原项目返回脱敏号码；view_order 的结束状态路径调用该函数",
+    "evidence_files": [
+      "analyze/seeded/llm_model_response.md",
+      "analyze/seeded/original.stdout.txt",
+      "analyze/seeded/seeded.stdout.txt"
+    ],
+    "scope": "view_order 返回值；模型未证明界面最终显示",
+    "run": "植入副本源码分析"
+  }
+}

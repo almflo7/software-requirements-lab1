@@ -1,0 +1,24 @@
+{
+  "1": {
+    "name": "列表电话未脱敏",
+    "File": "analyze/seeded/S1_privacy.py",
+    "Line": 10,
+    "At": "assert mask_phone(\"13812345678\") == \"138****5678\"",
+    "defect": "植入缺陷 S1 使 mask_phone 对正常长度号码直接返回完整电话，违反 REQ-016 的列表脱敏要求。",
+    "evidence": "同一输入原项目返回 138****5678，植入副本返回 13812345678；ESBMC 报告 global.assertion.1 FAILED，1 of 9 properties failed；原始输出见 analyze/seeded/S1_privacy.esbmc.stderr.txt。",
+    "run": "植入副本 S1",
+    "source_file": "analyze/seeded/project/app/access.py",
+    "harness": "analyze/seeded/S1_privacy.py"
+  },
+  "2": {
+    "name": "2 公里配送费多收 200 分",
+    "File": "analyze/ESBMC/fee_branch_seeded.py",
+    "Line": 5,
+    "At": "assert fee == 300",
+    "defect": "植入缺陷 S2 将 2 公里收费分段条件由 distance <= 2 改为 distance < 2；距离恰好为 2 时返回 500 分，违反 REQ-023 的 300 分要求。",
+    "evidence": "verify_fee_branch.py 从原项目与植入副本的 delivery_fee 返回表达式提取收费分段，并将验证范围限定为整数距离 0 至 5 公里。原项目 2 项断言通过；植入副本的 ESBMC 反例为 distance=2、fee=500，断言 fee==300 失败。原始输出见 analyze/ESBMC/fee_branch_original.stderr.txt 与 fee_branch_seeded.stderr.txt。",
+    "run": "植入副本 S2；原项目相同条件通过",
+    "source_file": "analyze/seeded/project/app/map_points.py",
+    "harness": "analyze/ESBMC/fee_branch_seeded.py"
+  }
+}

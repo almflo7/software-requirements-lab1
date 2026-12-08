@@ -1,0 +1,32 @@
+{
+  "1": {
+    "run": "原项目",
+    "code": "W0612",
+    "name": "unused-variable",
+    "File": "code/app/ui/customer.py",
+    "Line": 252,
+    "At": "store = window.data.store_info(cart[\"store_id\"])",
+    "defect": "购物车页面读取店铺信息后不使用返回值，每次构建该页面多执行一次数据库 SELECT。",
+    "evidence": "本函数后续不读取 store；code/app/ui/data.py:31-38 显示 store_info 打开数据库连接、执行 SELECT 并返回查询结果。"
+  },
+  "2": {
+    "run": "原项目",
+    "code": "W0718",
+    "name": "broad-exception-caught",
+    "File": "code/scripts/load_test.py",
+    "Line": 58,
+    "At": "except Exception:",
+    "defect": "压测中非预期异常仅使失败计数增加，异常类型和堆栈不进入输出结果，失败后无法从结果定位原因。",
+    "evidence": "第 58-59 行只设置 failed = True；第 61-64 行记录耗时和失败数；返回的 summary 只含 count、p95_seconds、success_rate。"
+  },
+  "3": {
+    "run": "植入副本 S3",
+    "code": "E0602",
+    "name": "undefined-variable",
+    "File": "过程材料/analyze/seeded/project/app/after_sales.py",
+    "Line": 28,
+    "At": "target = \"succeeded\" if success else \"failed\"",
+    "defect": "植入 S3 将参数 succeeded 误写为未定义的 success，处理退款结果时抛出 NameError",
+    "evidence": "原项目同输入返回 succeeded，植入副本抛出 NameError；植入版 Pylint 原始输出在 analyze/seeded/pylint-seeded.stdout.txt"
+  }
+}

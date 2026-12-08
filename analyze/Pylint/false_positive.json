@@ -1,0 +1,24 @@
+{
+  "1": {
+    "run": "原项目",
+    "code": "E0611",
+    "name": "no-name-in-module",
+    "File": "code/app/ui/main.py",
+    "Line": 10,
+    "At": "from PySide6.QtWidgets import QApplication",
+    "reported_defect": "Pylint 报告 PySide6.QtWidgets 中不存在 QApplication。",
+    "counterevidence": "在同一个 .venv 中运行 from PySide6.QtWidgets import QApplication 成功，输出 PySide6.QtWidgets。",
+    "conclusion": "被报告的导入错误不存在；此条为误报。"
+  },
+  "2": {
+    "run": "原项目",
+    "code": "E0611",
+    "name": "no-name-in-module",
+    "File": "code/app/ui/main.py",
+    "Line": 8,
+    "At": "from PySide6.QtCore import Qt",
+    "reported_defect": "Pylint 报告 PySide6.QtCore 中不存在 Qt。",
+    "counterevidence": "在同一个 .venv 中运行 from PySide6.QtCore import Qt 成功，输出 PySide6.QtCore。",
+    "conclusion": "被报告的导入错误不存在；此条为误报。"
+  }
+}
