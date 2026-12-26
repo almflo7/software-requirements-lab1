@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import accounts, items
+from app.api import accounts, carts, items
 from app.api.config import DATABASE
 from app.api.docs import install_openapi
 from app.api.errors import APIError, error_response
@@ -29,6 +29,7 @@ async def storage_error(request, exc):
 
 app.include_router(accounts.router)
 app.include_router(items.router)
+app.include_router(carts.router)
 install_openapi(app)
 
 

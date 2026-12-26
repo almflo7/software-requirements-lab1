@@ -114,19 +114,24 @@ def create_cart(path: str | Path, customer_id: str, store_id: str) -> str:
             raise CatalogError("顾客账号不可创建购物车")
         if not store or store["status"] != "open":
             raise CatalogError("店铺未营业")
-        existing = connection.execute(
-            "SELECT id FROM carts WHERE customer_id = ? AND store_id = ?",
-            (customer_id, store_id),
-        ).fetchone()
-        if existing:
-            return existing["id"]
-        cart_id = uuid4().hex
-        connection.execute("INSERT INTO carts VALUES (?, ?, ?)",
-                           (cart_id, customer_id, store_id))
-        write_audit_log(connection, customer_id, None, "create_cart", "success", cart_id)
-        return cart_id
+        return get_or_create_cart(connection, customer_id, store_id)
 
     return run_write(path, operation)
+
+
+def get_or_create_cart(connection, customer_id, store_id):
+    """在调用方的写事务中复用该顾客、该店铺的购物车。"""
+    existing = connection.execute(
+        "SELECT id FROM carts WHERE customer_id = ? AND store_id = ?",
+        (customer_id, store_id),
+    ).fetchone()
+    if existing:
+        return existing["id"]
+    cart_id = uuid4().hex
+    connection.execute("INSERT INTO carts(id, customer_id, store_id) VALUES (?, ?, ?)",
+                       (cart_id, customer_id, store_id))
+    write_audit_log(connection, customer_id, None, "create_cart", "success", cart_id)
+    return cart_id
 
 
 @audit_failures("update_menu_item", "merchant_id")
@@ -316,13 +321,18 @@ def change_cart_quantity(path: str | Path, customer_id: str, cart_id: str,
             return
         if item["status"] != "listed":
             raise CatalogError("已下架菜品不能加入购物车")
-        connection.execute(
-            """INSERT INTO cart_items (cart_id, item_id, quantity, last_shown_price_cents)
-               VALUES (?, ?, ?, ?) ON CONFLICT(cart_id, item_id)
-               DO UPDATE SET quantity = excluded.quantity""",
-            (cart_id, item_id, quantity, item["price_cents"]),
-        )
-        write_audit_log(connection, customer_id, None, "change_cart", "success",
-                        f"{item_id}: {quantity}")
+        save_cart_quantity(connection, customer_id, cart_id, item_id, quantity, item["price_cents"])
 
     run_write(path, operation)
+
+
+def save_cart_quantity(connection, customer_id, cart_id, item_id, quantity, price_cents):
+    """写入校验后的总数量。已有记录保留上次展示的价格，供结算时检查改价。"""
+    connection.execute(
+        """INSERT INTO cart_items (cart_id, item_id, quantity, last_shown_price_cents)
+           VALUES (?, ?, ?, ?) ON CONFLICT(cart_id, item_id)
+           DO UPDATE SET quantity = excluded.quantity""",
+        (cart_id, item_id, quantity, price_cents),
+    )
+    write_audit_log(connection, customer_id, None, "change_cart", "success",
+                    f"{item_id}: {quantity}")

@@ -33,6 +33,9 @@ SCHEMAS = {
     "ItemId": record(id=ID),
     "Item": record(id=ID, value=PRICE),
     "ItemList": collection("Item"),
+    "CartId": record(cartId=ID),
+    "CartLine": record(itemId=ID, quantity={"type": "integer", "minimum": 1}),
+    "Cart": record(cartId=ID, items={"type": "array", "items": ref("CartLine")}),
     "Error": record(code={"type": "string"}, message={"type": "string", "minLength": 1}),
 }
 
@@ -107,6 +110,9 @@ def describe(schema):
                 fields["displayName"]["description"] = (
                     "省略时取用户名。禁止 ASCII 控制字符，不能只含半角空格。")
         for param in op.get("parameters", []):
+            if param["name"] == "cartId":
+                param["schema"] = ID
+                param["description"] = "使用同一顾客调用 POST /v1/carts 返回的 cartId。"
             if param["name"] in ("id", "accountId"):
                 param["schema"] = ID
                 param["required"] = method != "get"
@@ -160,6 +166,22 @@ def describe(schema):
               (*PROTECTED, "NOT_FOUND", *BODY_ERRORS), {"value": 1200})
     operation("delete", "/item", "删除菜品", "仅管理员。删除后再次查询、修改或删除该记录均返回 404。",
               204, response("已删除，无响应正文"), ITEM_ERRORS)
+
+    cart_errors = (*PROTECTED, "NOT_FOUND", "ITEM_UNAVAILABLE", *BODY_ERRORS)
+    operation("post", "/carts", "获取或创建本店购物车",
+              "仅顾客。itemId 取自菜品列表的 id。按菜品所属店铺查找本人的购物车，此操作不加入菜品。",
+              200, response("同一顾客和店铺复用同一编号", "CartId", 购物车={"cartId": "C1"}),
+              cart_errors, {"itemId": "I7"})
+    operation("post", "/carts/{cartId}/items", "向购物车加入菜品",
+              "仅限本人的购物车。quantity 为新增份数，响应为累计份数。超过可售库存时原数量不变。",
+              200, response("返回该菜品的最新数量", "CartLine", 首次添加={"itemId": "I7", "quantity": 1}),
+              (*cart_errors, "INSUFFICIENT_STOCK", "STORE_MISMATCH"), {"itemId": "I7", "quantity": 1})
+    operation("get", "/carts/{cartId}", "查询本人购物车",
+              "返回购物车编号及未删除菜品的数量。可用于确认改动或检查失败请求是否影响原数量。",
+              200, response("购物车内容", "Cart",
+                            空车={"cartId": "C1", "items": []},
+                            已添加={"cartId": "C1", "items": [{"itemId": "I7", "quantity": 1}]}),
+              ITEM_ERRORS)
 
 
 def install_openapi(app):

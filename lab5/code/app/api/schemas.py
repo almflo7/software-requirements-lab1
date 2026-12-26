@@ -35,6 +35,23 @@ class Access(Payload):
     status: Literal["active", "disabled"]
 
 
+class CartRequest(Payload):
+    itemId: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+class CartAddition(CartRequest):
+    quantity: int = Field(gt=0, description="本次增加的份数，必须为正整数")
+
+    @field_validator("quantity", mode="before")
+    @classmethod
+    def positive_units(cls, value):
+        # parse() 使用 Decimal 读取 JSON 数字，限制到 SQLite 整数范围再转换。
+        if (isinstance(value, Decimal) and 0 < value <= 2**63 - 1
+                and value == value.to_integral_value()):
+            return int(value)
+        return value
+
+
 class Price(Payload):
     value: int = Field(ge=0, le=1_000_000)
 
